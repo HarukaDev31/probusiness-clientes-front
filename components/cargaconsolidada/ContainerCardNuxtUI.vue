@@ -56,13 +56,16 @@
 
         <!-- Participate Button -->
         <div class="w-full flex justify-center mt-2">
-          <UButton v-if="!container.userIsPresent" 
+          <UButton v-if="!container.userIsPresent && container.progress < 100" 
             class="w-4/5 text-center flex justify-center items-center py-2 px-4"
             color="primary" size="sm" @click="toggleParticipate">
             Participar
           </UButton>
-          <div v-else class="text-xs text-green-600 dark:text-green-400 font-medium text-center">
+          <div v-else-if="container.userIsPresent" class="text-xs text-green-600 dark:text-green-400 font-medium text-center">
             ✓ Participando
+          </div>
+          <div v-else class="text-xs text-gray-600 dark:text-gray-300 font-medium text-center">
+            Contenedor completo
           </div>
         </div>
       </div>

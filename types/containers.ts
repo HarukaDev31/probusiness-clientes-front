@@ -15,6 +15,8 @@ export interface Container {
     status: string
     userIsPresent: boolean
     closeDate?: string
+    cubicaje_maximo?: number
+    tipo_contenedor?: string | null
     shipDate?: string
     arrivalDate?: string
     deliveryDate?: string
